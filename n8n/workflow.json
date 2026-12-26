@@ -1,0 +1,63 @@
+{
+  "name": "Google Shopping Daily Price Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "days", "daysInterval": 1 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/miskic~google-shopping-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"queries\": [\"sony wh-1000xm5\", \"airpods pro\"],\n  \"country\": \"us\",\n  \"maxResults\": 40,\n  \"onlyPriceChanges\": true,\n  \"monitorName\": \"n8n-price-tracker\"\n}"
+      },
+      "id": "fetch-shopping",
+      "name": "Google Shopping Price Tracker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.changeType}}",
+              "operation": "equals",
+              "value2": "changed"
+            }
+          ]
+        }
+      },
+      "id": "only-changes",
+      "name": "Price Changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Daily Trigger": {
+      "main": [[{ "node": "Google Shopping Price Tracker", "type": "main", "index": 0 }]]
+    },
+    "Google Shopping Price Tracker": {
+      "main": [[{ "node": "Price Changed?", "type": "main", "index": 0 }]]
+    }
+  }
+}
