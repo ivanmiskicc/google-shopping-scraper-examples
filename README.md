@@ -82,10 +82,10 @@ https://mcp.apify.com?tools=miskic/google-shopping-scraper
 | `maxResults` | Max products per query (1–400; 80 on Free) | `80` |
 | `sortBy` | `relevance`, `price_asc`, `price_desc`, `rating_desc` | `"price_asc"` |
 | `minPrice` / `maxPrice` | Numeric price bounds in storefront currency ($0 filtered rows) | `50` / `250` |
-| `onSale` / `freeShipping` / `smallBusiness` | Listing filters ($0 for dropped rows) | `true` |
-| `minRating` / `excludeMerchants` | Minimum rating and merchant denylist | `4.2` / `["eBay"]` |
+| `onSale` / `freeShipping` / `freeReturns` / `smallBusiness` | Listing filters ($0 for dropped rows) | `true` |
+| `minRating` / `stores` / `excludeMerchants` | Minimum rating, store allowlist and merchant denylist | `4.2` / `["Best Buy"]` / `["eBay"]` |
 | `includeSellers` | Paid add-on ($1.50/1K): fetch all competing sellers & direct store URLs | `true` |
-| `onlyPriceChanges` / `monitorName` | Return only new products or price/merchant changes with `before`/`after` | `true` / `"headphones-us-daily"` |
+| `onlyPriceChanges` / `minChangePercent` / `monitorName` | Return only new products or price changes above threshold (`before`/`after`) | `true` / `5` / `"headphones-us-daily"` |
 
 ## Use cases
 
